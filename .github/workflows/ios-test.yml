@@ -1,0 +1,24 @@
+name: iOS Simulator Test
+
+on: [push, pull_request]
+
+jobs:
+  test:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: List available simulators
+        run: xcrun simctl list devices available
+
+      - name: Boot a simulator
+        run: |
+          xcrun simctl boot "iPhone 15"
+          xcrun simctl bootstatus "iPhone 15" -b
+
+      - name: Build and test
+        run: |
+          xcodebuild test \
+            -project YourApp.xcodeproj \
+            -scheme YourApp \
+            -destination 'platform=iOS Simulator,name=iPhone 15,OS=17.5'
